@@ -21,3 +21,15 @@ The target numbers for each stage come from an earlier test run and were supplie
 ## Claude's mistakes that we caught
 
 **December 28, 2026.** Claude's first version of the crossing finder reported every crossing, including chance ones near 14% noise. Testing caught this before any results were saved.
+
+## Threshold Argument 
+
+**December 29, 2026** Given d = 2m + 1 copies of our bit we have that the probability of m being flipped (given that bits are flipped with 
+probability p) is C(d, m) p^m(1 - p)^{m + 1}, and the probability of m + 1 being flipped is C(d, m + 1) p^{m  + 1}(1-p)^{m}. Now 
+recognizing that C(d, m) = C(d, m + 1) (choosing m from the set leaves out m + 1, so the bijection between choices is clear) and 
+the probability of two flipped bits being added is p^2 while two correct bits is (1-p)^2 we can compare the probability of being 
+on the edge of correct and then being turned wrong, versus being on the edge of wrong and being turned correct. Adding 
+copies becomes detrimental when  C(d, m + 1) p^{m  + 1}(1-p)^{m}(1 - p)^2 < C(d, m) p^m(1 - p)^{m + 1}p^2 which when simplified 
+gives [p(1-p)]^{m + 1}((1 - p) - p) < 0 and given we are considering 0 < p < 1 we have one final simplification to 1 - 2p < 0 or when 
+p > 1/2. It is clear that below 1/2 more copies help, and that we only need to consider these cases as the state of the two additional 
+copies don't matter otherwise.
